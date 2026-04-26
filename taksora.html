@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taskora — Premium Home & Property Services Zimbabwe</title>
+  <style>
+    :root {
+      --green: #1a4a2e;
+      --green-mid: #236637;
+      --green-light: #2d8548;
+      --green-xlight: #eaf5ee;
+      --green-pale: #f3faf5;
+      --gold: #c8900e;
+      --gold-light: #e8a818;
+      --gold-pale: #fef8ec;
+      --dark: #0d1f13;
+      --text: #1a2e1f;
+      --text-muted: #4a6b52;
+      --text-light: #8aab92;
+      --white: #ffffff;
+      --off-white: #f8fbf9;
+      --border: #d4e8da;
+      --border-light: #eaf3ec;
+      --red: #dc2626;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; background: var(--white); color: var(--text); line-height: 1.6; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 300;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      height: 70px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 60px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 800; font-size: 1.1rem;
+    }
+    .logo-name { font-size: 1.3rem; font-weight: 800; color: var(--green); letter-spacing: -0.02em; }
+    .logo-name span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.92rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-phone { font-weight: 700; color: var(--green) !important; }
+
+    .btn { display: inline-block; padding: 10px 24px; border-radius: 8px; font-size: 0.92rem; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; font-family: inherit; }
+    .btn-green { background: var(--green); color: white; }
+    .btn-green:hover { background: var(--green-mid); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,74,46,0.3); }
+    .btn-gold { background: var(--gold); color: white; }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(200,144,14,0.3); }
+    .btn-outline { border: 2px solid var(--green); color: var(--green); background: transparent; }
+    .btn-outline:hover { background: var(--green-xlight); }
+    .btn-wa { background: #25d366; color: white; display: flex; align-items: center; gap: 8px; }
+    .btn-wa:hover { background: #1db954; transform: translateY(-1px); }
+    .btn-lg { padding: 14px 36px; font-size: 1.05rem; border-radius: 10px; }
+    .btn-full { width: 100%; text-align: center; display: block; }
+
+    /* ── HERO ── */
+    #hero {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 60%, #2d8548 100%);
+      padding: 80px 60px 0;
+      display: grid; grid-template-columns: 1fr 420px;
+      gap: 60px; align-items: flex-end;
+      max-width: 100%; overflow: hidden;
+      position: relative;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-left { position: relative; z-index: 1; padding-bottom: 80px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: 0.82rem; color: rgba(255,255,255,0.9); font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .badge-dot { width: 7px; height: 7px; background: var(--gold-light); border-radius: 50%; animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    h1 { font-size: clamp(2.8rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: white; margin-bottom: 16px; }
+    h1 .gold { color: var(--gold-light); }
+    .hero-tagline { font-size: 1.15rem; color: rgba(255,255,255,0.8); margin-bottom: 32px; max-width: 520px; line-height: 1.7; }
+
+    .hero-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+    .pill {
+      padding: 6px 16px; background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 100px;
+      font-size: 0.82rem; color: rgba(255,255,255,0.9); font-weight: 500;
+    }
+
+    .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; }
+    .hstat { display: flex; flex-direction: column; }
+    .hstat-num { font-size: 2rem; font-weight: 800; color: var(--gold-light); line-height: 1; }
+    .hstat-label { font-size: 0.78rem; color: rgba(255,255,255,0.65); margin-top: 3px; }
+
+    /* Hero booking card */
+    .hero-card {
+      background: white; border-radius: 20px 20px 0 0;
+      box-shadow: 0 -8px 48px rgba(0,0,0,0.2);
+      padding: 32px 28px 40px;
+      position: relative; z-index: 1;
+    }
+    .hcard-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; color: var(--green); }
+    .hcard-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 24px; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 11px 13px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 0.92rem; font-family: inherit; color: var(--text);
+      outline: none; transition: border-color 0.2s; background: var(--white);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .submit-note { font-size: 0.75rem; color: var(--text-light); margin-top: 10px; text-align: center; }
+    .submit-note a { color: var(--green); }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--gold); padding: 14px 60px;
+      display: flex; align-items: center; justify-content: space-around;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .trust-item { display: flex; align-items: center; gap: 8px; color: white; font-size: 0.88rem; font-weight: 600; }
+    .trust-item::before { content: '✓'; font-weight: 800; font-size: 1rem; }
+
+    /* ── SECTIONS ── */
+    .section { padding: 88px 60px; max-width: 1200px; margin: 0 auto; }
+    .section-alt { background: var(--off-white); padding: 88px 0; }
+    .section-alt .inner { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+    .section-dark { background: var(--dark); padding: 88px 0; }
+    .section-dark .inner { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+
+    .eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    h2 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 14px; }
+    .sub { font-size: 1.05rem; color: var(--text-muted); max-width: 560px; line-height: 1.8; margin-bottom: 56px; }
+
+    /* ── DIFFERENCE ── */
+    .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .diff-callout {
+      background: linear-gradient(135deg, var(--green), var(--green-mid));
+      border-radius: 20px; padding: 40px; color: white;
+    }
+    .diff-callout blockquote { font-size: 1.15rem; line-height: 1.8; font-style: italic; margin-bottom: 16px; opacity: 0.9; }
+    .diff-callout cite { font-size: 0.88rem; opacity: 0.7; font-style: normal; }
+
+    .diff-points { display: flex; flex-direction: column; gap: 24px; }
+    .diff-point { display: flex; gap: 16px; align-items: flex-start; }
+    .diff-num {
+      width: 44px; height: 44px; background: var(--green); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 800; font-size: 1rem; flex-shrink: 0;
+    }
+    .diff-point h4 { font-size: 1rem; font-weight: 700; margin-bottom: 5px; }
+    .diff-point p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── SERVICES ── */
+    .services-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .service-card {
+      background: var(--white); border: 1.5px solid var(--border-light); border-radius: 14px;
+      padding: 24px 20px; text-align: center; transition: all 0.25s;
+    }
+    .service-card:hover { border-color: var(--green); box-shadow: 0 6px 24px rgba(26,74,46,0.1); transform: translateY(-4px); }
+    .service-card.highlight { background: linear-gradient(135deg, var(--green), var(--green-mid)); border-color: var(--green); }
+    .svc-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+    .service-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .service-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+    .service-card.highlight h3, .service-card.highlight p { color: rgba(255,255,255,0.9); }
+
+    .corp-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; margin-top: 40px; }
+    .corp-card {
+      background: var(--white); border: 1.5px solid var(--border-light); border-radius: 14px;
+      padding: 28px 24px; display: flex; gap: 16px; align-items: flex-start; transition: all 0.2s;
+    }
+    .corp-card:hover { border-color: var(--green); box-shadow: 0 4px 16px rgba(26,74,46,0.08); }
+    .corp-num {
+      width: 40px; height: 40px; background: var(--green-xlight); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem; color: var(--green); flex-shrink: 0;
+    }
+    .corp-card h4 { font-size: 0.97rem; font-weight: 700; margin-bottom: 6px; }
+    .corp-card p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── HOW IT WORKS ── */
+    .steps-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; position: relative; }
+    .steps-grid::before {
+      content: ''; position: absolute; top: 28px; left: 10%; right: 10%;
+      height: 2px; background: linear-gradient(90deg, var(--green), var(--gold)); z-index: 0;
+    }
+    .step-item { text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+    .step-circle {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin: 0 auto 20px;
+      background: var(--white); border: 3px solid var(--green);
+      position: relative; z-index: 1;
+    }
+    .step-item:nth-child(odd) .step-circle { background: var(--green); }
+    .step-item h3 { font-size: 0.97rem; font-weight: 700; margin-bottom: 8px; }
+    .step-item p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+    .step-label { font-size: 0.72rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+
+    /* ── VETTING ── */
+    .vetting-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .vet-card {
+      background: var(--white); border: 1.5px solid var(--border-light); border-radius: 14px;
+      padding: 28px 24px; transition: all 0.25s;
+    }
+    .vet-card:hover { border-color: var(--green); box-shadow: 0 6px 24px rgba(26,74,46,0.08); }
+    .vet-check {
+      width: 40px; height: 40px; background: var(--green-xlight); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--green); font-weight: 800; font-size: 1rem;
+      margin-bottom: 14px;
+    }
+    .vet-card h4 { font-size: 0.97rem; font-weight: 700; margin-bottom: 8px; }
+    .vet-card p { font-size: 0.87rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── COMPARISON ── */
+    .comp-wrap { overflow-x: auto; border-radius: 14px; border: 1.5px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    thead tr { background: var(--green); }
+    thead th { padding: 16px 20px; text-align: left; color: white; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.04em; }
+    thead th:last-child { color: var(--gold-light); }
+    tbody tr { border-bottom: 1px solid var(--border-light); transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--green-pale); }
+    tbody td { padding: 14px 20px; color: var(--text-muted); }
+    tbody td:first-child { font-weight: 600; color: var(--text); }
+    .tick { color: var(--green); font-weight: 700; }
+    .cross { color: var(--red); }
+    .sometimes { color: var(--gold); }
+
+    /* ── PRICING ── */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .price-card {
+      background: var(--white); border: 1.5px solid var(--border-light); border-radius: 16px;
+      padding: 36px 28px; position: relative; transition: all 0.25s;
+    }
+    .price-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+    .price-card.featured { border-color: var(--green); box-shadow: 0 8px 32px rgba(26,74,46,0.12); }
+    .featured-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: white; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 4px 16px; border-radius: 100px; white-space: nowrap;
+    }
+    .plan-name { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+    .plan-type { font-size: 1.6rem; font-weight: 800; color: var(--green); line-height: 1; margin-bottom: 4px; }
+    .plan-cadence { font-size: 0.85rem; color: var(--text-light); margin-bottom: 16px; }
+    .plan-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border-light); line-height: 1.6; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .plan-features li { font-size: 0.88rem; color: var(--text-muted); display: flex; gap: 8px; }
+    .plan-features li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+    /* ── TESTIMONIALS ── */
+    .tcard-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .tcard {
+      background: var(--white); border: 1.5px solid var(--border-light); border-radius: 14px;
+      padding: 28px 24px; transition: box-shadow 0.2s;
+    }
+    .tcard:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+    .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .tcard blockquote { font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; font-style: italic; margin-bottom: 18px; }
+    .tcard-author { display: flex; align-items: center; gap: 12px; }
+    .author-av {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+    }
+    .author-name { font-size: 0.88rem; font-weight: 700; }
+    .author-type { font-size: 0.78rem; color: var(--text-light); }
+
+    /* ── STATS BANNER ── */
+    .stats-banner {
+      background: var(--green); padding: 40px 60px;
+      display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 24px;
+    }
+    .sstat { text-align: center; }
+    .sstat-num { font-size: 2.4rem; font-weight: 800; color: var(--gold-light); line-height: 1; }
+    .sstat-label { font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 4px; }
+
+    /* ── BOOK / CONTACT ── */
+    #book { background: var(--green-pale); padding: 88px 0; }
+    #book .inner { max-width: 1100px; margin: 0 auto; padding: 0 60px; }
+
+    .book-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+    .book-info h2 { margin-bottom: 14px; }
+    .book-info p { font-size: 1rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 28px; }
+
+    .contact-channels { display: flex; flex-direction: column; gap: 14px; }
+    .channel {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 18px; background: var(--white);
+      border: 1.5px solid var(--border-light); border-radius: 12px;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .channel:hover { border-color: var(--green); box-shadow: 0 4px 16px rgba(26,74,46,0.08); }
+    .channel-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+    }
+    .channel-icon.green { background: var(--green-xlight); }
+    .channel-icon.wa { background: #e8fdf0; }
+    .channel-icon.gold { background: var(--gold-pale); }
+    .ch-label { font-size: 0.75rem; color: var(--text-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1px; }
+    .ch-val { font-size: 0.92rem; font-weight: 600; color: var(--text); }
+    .channel-arrow { margin-left: auto; color: var(--text-light); }
+
+    .book-card {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 20px; box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+    .book-tabs { display: flex; border-bottom: 1px solid var(--border); }
+    .book-tab {
+      flex: 1; padding: 14px 10px; text-align: center;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      color: var(--text-muted); border-bottom: 2px solid transparent;
+      background: none; border-top: none; border-left: none; border-right: none;
+      font-family: inherit; transition: all 0.2s;
+    }
+    .book-tab.active { color: var(--green); border-bottom-color: var(--green); }
+    .book-tab:hover { color: var(--green); background: var(--green-pale); }
+    .book-body { padding: 28px; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(13,31,19,0.75);
+      z-index: 1000; display: flex; align-items: center; justify-content: center;
+      padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--white); border-radius: 20px; padding: 40px;
+      max-width: 440px; width: 100%; text-align: center;
+      transform: scale(0.95); transition: transform 0.3s;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+    .modal-overlay.open .modal { transform: scale(1); }
+    .modal-icon { font-size: 3rem; margin-bottom: 14px; }
+    .modal h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 10px; }
+    .modal p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
+    .modal-email { font-weight: 700; color: var(--green); }
+
+    /* ── FAQ ── */
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--border-light); }
+    .faq-q {
+      padding: 18px 0; font-size: 0.97rem; font-weight: 600; color: var(--dark);
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      background: none; border: none; width: 100%; text-align: left; font-family: inherit;
+    }
+    .faq-chevron { color: var(--green); font-size: 1.2rem; transition: transform 0.3s; flex-shrink: 0; }
+    .faq-item.open .faq-chevron { transform: rotate(45deg); }
+    .faq-a { padding: 0 0 18px; font-size: 0.93rem; color: var(--text-muted); line-height: 1.8; display: none; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── ROADMAP ── */
+    .roadmap { display: flex; gap: 0; }
+    .roadmap-phase {
+      flex: 1; padding: 32px 28px;
+      border-right: 1px solid var(--border-light);
+    }
+    .roadmap-phase:last-child { border-right: none; }
+    .phase-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 100px;
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .phase-tag.now { background: var(--green-xlight); color: var(--green); }
+    .phase-tag.soon { background: var(--gold-pale); color: var(--gold); }
+    .phase-tag.future { background: var(--off-white); color: var(--text-light); border: 1px solid var(--border); }
+    .roadmap-phase h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .roadmap-phase .period { font-size: 0.8rem; color: var(--text-light); margin-bottom: 16px; }
+    .roadmap-phase ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .roadmap-phase ul li { font-size: 0.85rem; color: var(--text-muted); display: flex; gap: 8px; }
+    .roadmap-phase ul li::before { content: '→'; color: var(--green); flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark); color: rgba(255,255,255,0.45); padding: 56px 60px 32px; }
+    .footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    .footer-brand .fn { color: white; font-size: 1.2rem; font-weight: 800; display: block; margin-bottom: 12px; }
+    .footer-brand .fn span { color: var(--gold-light); }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 240px; }
+    .fcol h4 { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
+    .fcol ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .fcol ul li a { font-size: 0.88rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    .fcol ul li a:hover { color: rgba(255,255,255,0.9); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 0.82rem; }
+    .footer-contact a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.82rem; }
+    .footer-contact a:hover { color: white; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; padding: 64px 24px 0; }
+      .hero-card { border-radius: 20px; margin-bottom: 0; }
+      .section, .section-alt .inner, .section-dark .inner { padding: 64px 24px; }
+      #book .inner { padding: 64px 24px; }
+      .diff-grid, .book-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .corp-grid, .vetting-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2,1fr); }
+      .steps-grid::before { display: none; }
+      .pricing-grid, .tcard-grid { grid-template-columns: 1fr; }
+      .roadmap { flex-direction: column; }
+      .roadmap-phase { border-right: none; border-bottom: 1px solid var(--border-light); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      footer { padding: 48px 24px 28px; }
+      .trust-bar, .stats-banner { padding: 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon">✅</div>
+    <h3 id="modal-title">Request Sent!</h3>
+    <p id="modal-body">Your email client will open with your message pre-filled. Hit send to complete your request — we'll be in touch within 24 hours.</p>
+    <p>Contact us directly: <span class="modal-email">tomchigumbu@icloud.com</span></p>
+    <br/>
+    <button class="btn btn-green btn-full" onclick="closeModal()">Got It</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">T</div>
+    <span class="logo-name">Task<span>ora</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#trust">Our Vetting</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="tel:+263771547055" class="nav-phone">📞 +263 77 154 7055</a></li>
+    <li><a href="#book" class="btn btn-green">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-badge"><span class="badge-dot"></span> Zimbabwe's Premier Managed Workforce Service</div>
+    <h1>Trusted. Vetted. <span class="gold">Always There.</span></h1>
+    <p class="hero-tagline">Stop gambling with random strangers. Taskora provides fully vetted, managed maids, gardeners and cleaning crews for homes and businesses across Zimbabwe — with guaranteed replacements and full accountability.</p>
+    <div class="hero-pills">
+      <span class="pill">🧹 Maids</span>
+      <span class="pill">🌿 Gardeners</span>
+      <span class="pill">🏢 Corporate Cleaning</span>
+      <span class="pill">🌱 Landscaping</span>
+      <span class="pill">⏱ Part-Time & Full-Time</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-num" id="c-clients">0</span><span class="hstat-label">Clients Served</span></div>
+      <div class="hstat"><span class="hstat-num" id="c-sat">0</span><span class="hstat-label">Satisfaction Rate</span></div>
+      <div class="hstat"><span class="hstat-num" id="c-place">0</span><span class="hstat-label">Avg Placement</span></div>
+      <div class="hstat"><span class="hstat-num" id="c-comp">0</span><span class="hstat-label">Unresolved Complaints</span></div>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hcard-title">Get a Free Quote</div>
+    <div class="hcard-sub">Tell us what you need — we'll match you within 48 hours.</div>
+    <div class="form-group">
+      <label>Service Type</label>
+      <select id="q-service">
+        <option>Maid — Part-Time (2–4 days/week)</option>
+        <option>Maid — Full-Time (5–6 days/week)</option>
+        <option>Maid — Hourly / On-Demand</option>
+        <option>Gardener / Grounds Maintenance</option>
+        <option>Corporate Cleaning Crew</option>
+        <option>Corporate Landscaping</option>
+        <option>Move-In / Move-Out Deep Clean</option>
+        <option>School or Institution Support</option>
+        <option>Event Preparation Clean</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="q-name" placeholder="Full name" />
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="q-phone" placeholder="+263 7X XXX XXXX" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="q-email" placeholder="your@email.com" />
+    </div>
+    <div class="form-group">
+      <label>Location / Area</label>
+      <input type="text" id="q-location" placeholder="e.g. Borrowdale, Harare" />
+    </div>
+    <div class="form-group">
+      <label>Any Special Requirements?</label>
+      <textarea id="q-notes" placeholder="Property size, number of rooms, specific tasks, preferred schedule..." style="min-height:70px;"></textarea>
+    </div>
+    <button class="btn btn-green btn-full btn-lg" onclick="submitQuote()" style="margin-bottom:8px;">Get My Free Quote →</button>
+    <a href="https://wa.me/263771547055?text=Hi%20Taskora!%20I%27d%20like%20to%20enquire%20about%20your%20services." target="_blank" class="btn btn-wa btn-full" style="justify-content:center; padding:12px;">💬 WhatsApp Us Instead</a>
+    <p class="submit-note">Quotes sent to <a href="mailto:tomchigumbu@icloud.com">tomchigumbu@icloud.com</a> · Response within 24 hours</p>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <span class="trust-item">Background Checked Workers</span>
+  <span class="trust-item">Replacement Guaranteed</span>
+  <span class="trust-item">Full Company Accountability</span>
+  <span class="trust-item">Performance Monitored</span>
+  <span class="trust-item">Serving Harare & Surrounds</span>
+</div>
+
+<!-- THE DIFFERENCE -->
+<section class="section">
+  <div class="diff-grid">
+    <div>
+      <p class="eyebrow">The Taskora Difference</p>
+      <h2>We Are Not an Agency.<br/>We Are a Managed Service.</h2>
+      <p class="sub" style="margin-bottom: 32px;">Think of how a school contracts a catering company to run its dining hall — the school doesn't hire a chef, they hire a service. That is Taskora.</p>
+      <div class="diff-points">
+        <div class="diff-point">
+          <div class="diff-num">01</div>
+          <div>
+            <h4>Ongoing Service, Not a One-Time Placement</h4>
+            <p>We manage the entire ongoing relationship — quality, performance, scheduling and communication — so you never have to deal with staffing stress again.</p>
+          </div>
+        </div>
+        <div class="diff-point">
+          <div class="diff-num">02</div>
+          <div>
+            <h4>Replacements Included — Always</h4>
+            <p>Worker sick or unavailable? We send a vetted replacement with no disruption to your home or business. Zero gap, zero scramble.</p>
+          </div>
+        </div>
+        <div class="diff-point">
+          <div class="diff-num">03</div>
+          <div>
+            <h4>Full Accountability — One Point of Contact</h4>
+            <p>If anything goes wrong, you deal with Taskora — not with an individual. We carry the liability, handle the issue and make it right.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="diff-callout">
+      <blockquote>"Taskora sent a replacement within hours when our regular maid was sick. No disruption, no stress. That is exactly what we needed."</blockquote>
+      <cite>— Harare Homeowner</cite>
+      <br/><br/>
+      <blockquote>"Having one company responsible for all our cleaning and grounds maintenance has simplified our operations enormously."</blockquote>
+      <cite>— Corporate Client, Harare</cite>
+      <br/><br/>
+      <div style="margin-top:20px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.2);">
+        <div style="font-size:0.8rem; color:rgba(255,255,255,0.6); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.08em; font-weight:700;">Get in touch</div>
+        <a href="#book" class="btn" style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); color:white; margin-right:8px;">Book a Service</a>
+        <a href="tel:+263771547055" class="btn" style="background:var(--gold); color:white;">📞 Call Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESIDENTIAL SERVICES -->
+<section id="services" class="section-alt">
+  <div class="inner">
+    <p class="eyebrow">Residential Services</p>
+    <h2>Everything Your Home Needs, Managed & Covered</h2>
+    <p class="sub">From daily chores to deep cleans and full garden management — all delivered by vetted, trained Taskora workers.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="svc-icon">🧹</span>
+        <h3>Household Chores</h3>
+        <p>General cleaning, tidying, mopping and daily upkeep of every room in your home.</p>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon">👕</span>
+        <h3>Laundry & Ironing</h3>
+        <p>Full laundry service — washing, drying, folding and ironing to your exact preference.</p>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon">✨</span>
+        <h3>Floor Cleaning</h3>
+        <p>Specialist floor care for tiles, wood, carpet and stone surfaces — done properly.</p>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon">📦</span>
+        <h3>Dusting & Organising</h3>
+        <p>Deep dusting and complete home organisation tailored to the way you like things.</p>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon">🌿</span>
+        <h3>Yard Cleaning</h3>
+        <p>Rubbish removal, sweeping and general outdoor cleaning to keep your property tidy.</p>
+      </div>
+      <div class="service-card highlight">
+        <span class="svc-icon">🌳</span>
+        <h3>Garden Maintenance</h3>
+        <p>Grass cutting, planting, pruning and full garden management by trained gardeners.</p>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon">🏠</span>
+        <h3>Move-In / Move-Out</h3>
+        <p>Thorough deep clean before or after a tenancy or property handover.</p>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon">⏱</span>
+        <h3>Flexible Scheduling</h3>
+        <p>Book by the hour, the day, or on a fixed ongoing schedule — your choice, your pace.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE SERVICES -->
+<section class="section">
+  <p class="eyebrow">Corporate & Institutional</p>
+  <h2>We Supply and Manage the Workforce.<br/>You Focus on Your Business.</h2>
+  <p class="sub">Just as a school contracts a catering company to staff its dining hall, Taskora provides fully managed, vetted workers for your company's ancillary service needs — with replacements, supervision and quality control built in.</p>
+  <div class="corp-grid">
+    <div class="corp-card">
+      <div class="corp-num">1</div>
+      <div>
+        <h4>Corporate Landscaping</h4>
+        <p>We manage and maintain the gardens, grounds and green spaces of offices, hotels, schools and commercial properties to a consistently high standard.</p>
+      </div>
+    </div>
+    <div class="corp-card">
+      <div class="corp-num">2</div>
+      <div>
+        <h4>Contracted Cleaning Crews</h4>
+        <p>Teams for offices, retail spaces, warehouses and institutional buildings — on daily, weekly or monthly schedules with full supervisor oversight.</p>
+      </div>
+    </div>
+    <div class="corp-card">
+      <div class="corp-num">3</div>
+      <div>
+        <h4>School & Institutional Support</h4>
+        <p>Trained helpers for boarding schools, hospitals and residential institutions requiring reliable, consistent domestic support staff.</p>
+      </div>
+    </div>
+    <div class="corp-card">
+      <div class="corp-num">4</div>
+      <div>
+        <h4>Event & Property Management</h4>
+        <p>Short-term deployment for events, show houses, holiday properties and construction site clean-ups. Flexible, fast and professional.</p>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:36px; text-align:center;">
+    <a href="#book" onclick="switchBookTab('corporate-tab')" class="btn btn-green btn-lg">Request a Corporate Quote</a>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="section-alt">
+  <div class="inner">
+    <p class="eyebrow">How It Works</p>
+    <h2>Simple, Seamless & Stress-Free</h2>
+    <p class="sub">From your first call to your first visit — we handle everything. You just enjoy the results.</p>
+    <div class="steps-grid">
+      <div class="step-item">
+        <div class="step-circle">📞</div>
+        <div class="step-label">Step 1</div>
+        <h3>You Contact Taskora</h3>
+        <p>Call, WhatsApp or fill in our form with your requirements — service type, frequency, property size and any special needs.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-circle">🔍</div>
+        <div class="step-label">Step 2</div>
+        <h3>We Match & Vet</h3>
+        <p>We identify the right worker from our pre-screened, background-checked pool and match them to your specific requirements.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-circle">🏠</div>
+        <div class="step-label">Step 3</div>
+        <h3>Worker Deployed</h3>
+        <p>Your Taskora worker arrives — punctual, uniformed, briefed and ready. We handle all onboarding and introductions.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-circle">📊</div>
+        <div class="step-label">Step 4</div>
+        <h3>Ongoing Management</h3>
+        <p>We monitor performance, gather your feedback and handle any issues — including sending a replacement immediately if needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VETTING -->
+<section id="trust" class="section">
+  <p class="eyebrow">Trust Is Our Product</p>
+  <h2>Every Taskora Worker Is Rigorously Vetted<br/>Before They Enter Your Home</h2>
+  <p class="sub">Six layers of screening before anyone joins our roster. No exceptions, no shortcuts.</p>
+  <div class="vetting-grid">
+    <div class="vet-card">
+      <div class="vet-check">✓</div>
+      <h4>Background Checked</h4>
+      <p>Every worker undergoes a full criminal background check before joining our roster. No exceptions — this is non-negotiable at Taskora.</p>
+    </div>
+    <div class="vet-card">
+      <div class="vet-check">✓</div>
+      <h4>Reference Verified</h4>
+      <p>We contact and verify previous employers to confirm work history, conduct and reliability — not just names on paper.</p>
+    </div>
+    <div class="vet-card">
+      <div class="vet-check">✓</div>
+      <h4>Identity Confirmed</h4>
+      <p>All workers carry Taskora-issued ID and are registered under our company. You always know exactly who is in your home.</p>
+    </div>
+    <div class="vet-card">
+      <div class="vet-check">✓</div>
+      <h4>Skills Assessed</h4>
+      <p>Workers are assessed and matched to roles appropriate to their competency. Maids, gardeners and specialist cleaners are not interchangeable.</p>
+    </div>
+    <div class="vet-card">
+      <div class="vet-check">✓</div>
+      <h4>Ongoing Monitoring</h4>
+      <p>Performance is monitored through client feedback after every engagement. Poor performance means immediate removal from the roster.</p>
+    </div>
+    <div class="vet-card" style="background: linear-gradient(135deg, var(--green), var(--green-mid)); border-color: var(--green);">
+      <div class="vet-check" style="background: rgba(255,255,255,0.2); color: white;">✓</div>
+      <h4 style="color:white;">We Take Full Responsibility</h4>
+      <p style="color:rgba(255,255,255,0.8);">If a Taskora worker causes damage or misconduct, you deal with us — not with an individual. We carry the liability and make it right.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section-alt">
+  <div class="inner">
+    <p class="eyebrow">Why Taskora Wins</p>
+    <h2>What Separates Us From Random Hires</h2>
+    <p class="sub">See exactly what you get — and what you don't — with other options on the market.</p>
+    <div class="comp-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Random Hire</th>
+            <th>Basic Agency</th>
+            <th>✦ Taskora</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Background Checked</td>
+            <td><span class="cross">✗ No</span></td>
+            <td><span class="sometimes">~ Sometimes</span></td>
+            <td><span class="tick">✓ Always</span></td>
+          </tr>
+          <tr>
+            <td>Guaranteed Replacement</td>
+            <td><span class="cross">✗ No</span></td>
+            <td><span class="cross">✗ No</span></td>
+            <td><span class="tick">✓ Immediate</span></td>
+          </tr>
+          <tr>
+            <td>Ongoing Performance Monitoring</td>
+            <td><span class="cross">✗ No</span></td>
+            <td><span class="cross">✗ No</span></td>
+            <td><span class="tick">✓ After Every Visit</span></td>
+          </tr>
+          <tr>
+            <td>Company Takes Liability</td>
+            <td><span class="cross">✗ No</span></td>
+            <td><span class="cross">✗ No</span></td>
+            <td><span class="tick">✓ Full Accountability</span></td>
+          </tr>
+          <tr>
+            <td>Corporate / Institutional Contracts</td>
+            <td><span class="cross">✗ No</span></td>
+            <td><span class="cross">✗ No</span></td>
+            <td><span class="tick">✓ Available</span></td>
+          </tr>
+          <tr>
+            <td>Specialised Worker Matching</td>
+            <td><span class="cross">✗ No</span></td>
+            <td><span class="sometimes">~ Rarely</span></td>
+            <td><span class="tick">✓ Every Booking</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section">
+  <p class="eyebrow">Service Tiers</p>
+  <h2>Flexible Packages for Every Home & Business</h2>
+  <p class="sub">Choose the level of service that suits your schedule and budget. All tiers include vetted workers and Taskora's full management guarantee.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="plan-name">Hourly</div>
+      <div class="plan-type">On-Demand</div>
+      <div class="plan-cadence">Minimum 4-hour booking</div>
+      <div class="plan-desc">Book a vetted helper for a minimum of 4 hours. Ideal for one-off tasks, spring cleans or event preparation.</div>
+      <ul class="plan-features">
+        <li>Minimum 4-hour booking</li>
+        <li>Any service type available</li>
+        <li>48-hour booking notice</li>
+        <li>No ongoing commitment required</li>
+      </ul>
+      <a href="#book" class="btn btn-outline btn-full">Book Hourly</a>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="plan-name">Part-Time</div>
+      <div class="plan-type">Recurring Schedule</div>
+      <div class="plan-cadence">2–4 days per week</div>
+      <div class="plan-desc">A dedicated worker on a fixed weekly or bi-weekly schedule. Consistent service from the same vetted individual.</div>
+      <ul class="plan-features">
+        <li>2–4 days per week schedule</li>
+        <li>Same dedicated worker each visit</li>
+        <li>Replacement guaranteed immediately</li>
+        <li>Monthly billing option available</li>
+        <li>Performance feedback system</li>
+      </ul>
+      <a href="#book" class="btn btn-green btn-full">Book Part-Time</a>
+    </div>
+    <div class="price-card">
+      <div class="plan-name">Full-Time</div>
+      <div class="plan-type">Live-In or Daily</div>
+      <div class="plan-cadence">5–6 days per week</div>
+      <div class="plan-desc">A full-time resident or daily domestic worker managed entirely by Taskora. Includes performance monitoring and instant replacement cover.</div>
+      <ul class="plan-features">
+        <li>5–6 days per week</li>
+        <li>Full performance oversight</li>
+        <li>Instant replacement on any absence</li>
+        <li>Corporate contracts available</li>
+        <li>Dedicated account management</li>
+      </ul>
+      <a href="#book" class="btn btn-gold btn-full">Book Full-Time</a>
+    </div>
+  </div>
+  <p style="text-align:center; margin-top:28px; font-size:0.9rem; color:var(--text-muted);">All pricing quoted individually based on your property and requirements. <a href="#book" style="color:var(--green); font-weight:600;">Request a free quote →</a></p>
+</section>
+
+<!-- STATS -->
+<div class="stats-banner">
+  <div class="sstat"><div class="sstat-num" id="sb-clients">200+</div><div class="sstat-label">Clients Served</div></div>
+  <div class="sstat"><div class="sstat-num">98%</div><div class="sstat-label">Satisfaction Rate</div></div>
+  <div class="sstat"><div class="sstat-num">48hr</div><div class="sstat-label">Average Placement Time</div></div>
+  <div class="sstat"><div class="sstat-num">0</div><div class="sstat-label">Unresolved Complaints</div></div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="section-alt">
+  <div class="inner">
+    <p class="eyebrow">What Our Clients Say</p>
+    <h2>Real Results From Real Clients</h2>
+    <p class="sub">Over 200 homes and businesses across Harare trust Taskora for consistent, reliable service.</p>
+    <div class="tcard-grid">
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Taskora sent a replacement within hours when our regular maid was sick. No disruption, no stress. That is exactly what we needed. We've never looked back."</blockquote>
+        <div class="tcard-author">
+          <div class="author-av">HO</div>
+          <div><div class="author-name">Harare Homeowner</div><div class="author-type">Residential Client · Part-Time Service</div></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <blockquote>"We now use Taskora to manage our entire groundskeeping team. The quality is consistent and we never have to worry about no-shows or performance issues."</blockquote>
+        <div class="tcard-author">
+          <div class="author-av">SA</div>
+          <div><div class="author-name">School Administrator</div><div class="author-type">Institutional Client · Corporate Landscaping</div></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Having one company responsible for all our cleaning and grounds maintenance has simplified our operations enormously. One call, one bill, zero hassle."</blockquote>
+        <div class="tcard-author">
+          <div class="author-av">CC</div>
+          <div><div class="author-name">Corporate Client</div><div class="author-type">Office Campus · Full Cleaning Contract</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section">
+  <p class="eyebrow">Growth Roadmap</p>
+  <h2>From Harare to Every Major City</h2>
+  <p class="sub">We're building Zimbabwe's most trusted home and property service — one city at a time.</p>
+  <div class="roadmap" style="border: 1.5px solid var(--border-light); border-radius: 16px; overflow: hidden;">
+    <div class="roadmap-phase">
+      <span class="phase-tag now">Now — 6 Months</span>
+      <h4>Phase 1: Harare</h4>
+      <div class="period">Consolidating the capital</div>
+      <ul>
+        <li>Consolidate Harare residential base</li>
+        <li>Launch corporate landscaping contracts</li>
+        <li>Build school and hotel accounts</li>
+        <li>Reach 500 active clients</li>
+      </ul>
+    </div>
+    <div class="roadmap-phase">
+      <span class="phase-tag soon">6–18 Months</span>
+      <h4>Phase 2: Expand</h4>
+      <div class="period">National growth</div>
+      <ul>
+        <li>Expand to Bulawayo and Mutare</li>
+        <li>Launch Taskora app for bookings</li>
+        <li>Specialist deep clean teams</li>
+        <li>1,500 active clients</li>
+      </ul>
+    </div>
+    <div class="roadmap-phase">
+      <span class="phase-tag future">18–36 Months</span>
+      <h4>Phase 3: Regional</h4>
+      <div class="period">Across Southern Africa</div>
+      <ul>
+        <li>Expand into Zambia and Botswana</li>
+        <li>Taskora franchise model</li>
+        <li>Government & NGO contracts</li>
+        <li>5,000+ clients, 3 countries</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK / CONTACT -->
+<section id="book">
+  <div class="inner">
+    <div class="book-grid">
+      <div class="book-info">
+        <p class="eyebrow">Get in Touch</p>
+        <h2>Ready to Experience the Taskora Difference?</h2>
+        <p>Stop gambling with random strangers. Book a free consultation and we'll have the right vetted worker at your door within 48 hours.</p>
+        <div class="contact-channels">
+          <a href="tel:+263771547055" class="channel">
+            <div class="channel-icon green">📞</div>
+            <div><div class="ch-label">Call or WhatsApp</div><div class="ch-val">+263 77 154 7055</div></div>
+            <span class="channel-arrow">→</span>
+          </a>
+          <a href="https://wa.me/263771547055?text=Hi%20Taskora!%20I%27d%20like%20to%20book%20a%20service." target="_blank" class="channel">
+            <div class="channel-icon wa">💬</div>
+            <div><div class="ch-label">WhatsApp</div><div class="ch-val">Message us directly — fastest response</div></div>
+            <span class="channel-arrow">→</span>
+          </a>
+          <a href="mailto:tomchigumbu@icloud.com?subject=Taskora Service Enquiry" class="channel">
+            <div class="channel-icon gold">✉️</div>
+            <div><div class="ch-label">Email</div><div class="ch-val">tomchigumbu@icloud.com</div></div>
+            <span class="channel-arrow">→</span>
+          </a>
+          <a href="mailto:taskora.serviceszw@gmail.com?subject=Taskora Service Enquiry" class="channel">
+            <div class="channel-icon green">📧</div>
+            <div><div class="ch-label">Business Email</div><div class="ch-val">taskora.serviceszw@gmail.com</div></div>
+            <span class="channel-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-tabs">
+          <button class="book-tab active" onclick="switchBookTab('residential-tab')">🏠 Residential</button>
+          <button class="book-tab" onclick="switchBookTab('corporate-tab')">🏢 Corporate</button>
+          <button class="book-tab" onclick="switchBookTab('contact-tab')">✉️ Contact Us</button>
+        </div>
+        <div class="book-body">
+
+          <!-- RESIDENTIAL -->
+          <div id="residential-tab" class="tab-content active">
+            <div class="form-group">
+              <label>Service Needed</label>
+              <select id="r-service">
+                <option>Maid — Part-Time (2–4 days/week)</option>
+                <option>Maid — Full-Time (5–6 days/week)</option>
+                <option>Maid — Hourly / On-Demand</option>
+                <option>Gardener / Grounds Maintenance</option>
+                <option>Move-In / Move-Out Deep Clean</option>
+                <option>One-Off Deep Clean</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="r-name" placeholder="Your name" />
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" id="r-phone" placeholder="+263 7X XXX XXXX" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="r-email" placeholder="your@email.com" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Area / Suburb</label>
+                <input type="text" id="r-area" placeholder="e.g. Borrowdale" />
+              </div>
+              <div class="form-group">
+                <label>Start Date</label>
+                <input type="date" id="r-date" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Additional Details</label>
+              <textarea id="r-notes" placeholder="Property size, number of rooms, specific requirements..."></textarea>
+            </div>
+            <button class="btn btn-green btn-full btn-lg" onclick="submitResidential()">Book Residential Service →</button>
+            <p class="submit-note">All bookings handled by <a href="mailto:tomchigumbu@icloud.com">tomchigumbu@icloud.com</a> · Response within 24hrs</p>
+          </div>
+
+          <!-- CORPORATE -->
+          <div id="corporate-tab" class="tab-content">
+            <div class="form-group">
+              <label>Company / Organisation Name</label>
+              <input type="text" id="c-company" placeholder="Your company name" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Contact Name</label>
+                <input type="text" id="c-name" placeholder="Your name" />
+              </div>
+              <div class="form-group">
+                <label>Job Title</label>
+                <input type="text" id="c-title" placeholder="e.g. Facilities Manager" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="c-email" placeholder="you@company.com" />
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" id="c-phone" placeholder="+263 7X XXX XXXX" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Service Required</label>
+              <select id="c-service">
+                <option>Corporate Landscaping — Ongoing Contract</option>
+                <option>Office / Facility Cleaning Crew</option>
+                <option>School or Institution Support</option>
+                <option>Event Preparation</option>
+                <option>Post-Construction Clean</option>
+                <option>Multiple Services — Need Consultation</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Property / Site Details</label>
+              <textarea id="c-details" placeholder="Location, size, number of buildings, frequency needed, any special requirements..."></textarea>
+            </div>
+            <button class="btn btn-green btn-full btn-lg" onclick="submitCorporate()">Submit Corporate Enquiry →</button>
+            <p class="submit-note">Corporate enquiries handled by <a href="mailto:tomchigumbu@icloud.com">tomchigumbu@icloud.com</a></p>
+          </div>
+
+          <!-- CONTACT -->
+          <div id="contact-tab" class="tab-content">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="ct-name" placeholder="Full name" />
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" id="ct-phone" placeholder="+263 7X XXX XXXX" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="ct-email" placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label>Topic</label>
+              <select id="ct-topic">
+                <option>General Enquiry</option>
+                <option>Complaint / Feedback</option>
+                <option>Pricing Question</option>
+                <option>Partnership Opportunity</option>
+                <option>Careers / Work With Us</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Your Message</label>
+              <textarea id="ct-message" placeholder="How can we help you?"></textarea>
+            </div>
+            <button class="btn btn-green btn-full btn-lg" onclick="submitContact()">Send Message →</button>
+            <div style="margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <a href="https://wa.me/263771547055" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+              <a href="tel:+263771547055" class="btn btn-outline">📞 Call Us</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <p class="eyebrow" style="text-align:center;">FAQ</p>
+  <h2 style="text-align:center; margin-bottom:14px;">Common Questions</h2>
+  <p class="sub" style="margin: 0 auto 40px; text-align:center;">Everything you need to know before booking.</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How quickly can you place a worker? <span class="faq-chevron">+</span></button>
+      <div class="faq-a">Our average placement time is 48 hours. For urgent requests, contact us directly on WhatsApp (+263 77 154 7055) and we will do our best to accommodate you faster.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">What happens if my worker doesn't show up or quits? <span class="faq-chevron">+</span></button>
+      <div class="faq-a">We send a vetted replacement immediately — at no extra cost to you. This is what separates Taskora from agencies and individual hires. Your service continues without disruption.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Are your workers insured or bonded? <span class="faq-chevron">+</span></button>
+      <div class="faq-a">All Taskora workers are employed under our company umbrella. If a worker causes damage or misconduct, you deal with Taskora — not an individual. We carry the liability and resolve issues directly.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Can I request the same worker every time? <span class="faq-chevron">+</span></button>
+      <div class="faq-a">Yes. For Part-Time and Full-Time plans, we assign a dedicated worker to your home. The same person comes every visit, building familiarity with your home and preferences. A replacement is only deployed if your regular worker is unavailable.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How do you handle complaints or poor performance? <span class="faq-chevron">+</span></button>
+      <div class="faq-a">We collect feedback after every visit. If you report an issue, we investigate immediately. Poor-performing workers are removed from our roster. You can also contact us directly at any time — we take every complaint seriously and resolve it personally.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Do you serve areas outside Harare? <span class="faq-chevron">+</span></button>
+      <div class="faq-a">We currently serve Harare and surrounding areas. We are expanding to Bulawayo and Mutare in the next phase. Contact us to discuss your location — we may be able to accommodate areas close to Harare.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How is pricing structured? <span class="faq-chevron">+</span></button>
+      <div class="faq-a">Pricing is quoted individually based on your service type, frequency, property size and requirements. Request a free quote through our form or WhatsApp and we'll provide a transparent quote with no hidden fees.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="fn">Task<span>ora</span></span>
+      <p>Zimbabwe's premier managed home and property service. Trusted, vetted and always there — for homes and businesses across Harare.</p>
+    </div>
+    <div class="fcol">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Residential Maids</a></li>
+        <li><a href="#services">Garden Maintenance</a></li>
+        <li><a href="#services">Deep Cleaning</a></li>
+        <li><a href="#services">Corporate Crews</a></li>
+        <li><a href="#services">Landscaping</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#trust">Our Vetting Process</a></li>
+        <li><a href="#pricing">Pricing Tiers</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="mailto:tomchigumbu@icloud.com">Careers</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+263771547055">+263 77 154 7055</a></li>
+        <li><a href="https://wa.me/263771547055" target="_blank">WhatsApp Us</a></li>
+        <li><a href="mailto:tomchigumbu@icloud.com">tomchigumbu@icloud.com</a></li>
+        <li><a href="mailto:taskora.serviceszw@gmail.com">taskora.serviceszw@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Taskora. All rights reserved. Serving Harare & surrounding areas.</p>
+    <div class="footer-contact"><a href="mailto:tomchigumbu@icloud.com">tomchigumbu@icloud.com</a></div>
+  </div>
+</footer>
+
+<script>
+  /* ── COUNTER ANIMATIONS ── */
+  function animCount(el, target, suffix, duration) {
+    let start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(ease * target) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      animCount(document.getElementById('c-clients'), 200, '+', 1600);
+      animCount(document.getElementById('c-sat'), 98, '%', 1800);
+      document.getElementById('c-place').textContent = '48hr';
+      document.getElementById('c-comp').textContent = '0';
+    }, 500);
+  });
+
+  /* ── MODAL ── */
+  function showModal(title, body) {
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-body').textContent = body;
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+  document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+  /* ── BOOK TABS ── */
+  function switchBookTab(id) {
+    document.querySelectorAll('#book .tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.book-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const tabs = ['residential-tab','corporate-tab','contact-tab'];
+    document.querySelectorAll('.book-tab')[tabs.indexOf(id)].classList.add('active');
+    document.getElementById('book').scrollIntoView({behavior:'smooth'});
+  }
+
+  /* ── MAILTO HELPER ── */
+  function mailto(subject, body) {
+    window.location.href = `mailto:tomchigumbu@icloud.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  /* ── HERO QUOTE ── */
+  function submitQuote() {
+    const service = document.getElementById('q-service').value;
+    const name = document.getElementById('q-name').value;
+    const phone = document.getElementById('q-phone').value;
+    const email = document.getElementById('q-email').value;
+    const location = document.getElementById('q-location').value;
+    const notes = document.getElementById('q-notes').value;
+    if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+    mailto(`Taskora Quote Request — ${service} — ${name}`,
+      `TASKORA QUOTE REQUEST\n\nService: ${service}\nName: ${name}\nPhone: ${phone}\nEmail: ${email || 'Not provided'}\nLocation: ${location || 'Not provided'}\n\nRequirements:\n${notes || 'None specified'}\n\nSubmitted via Taskora website`);
+    showModal('Quote Request Sent!', `Thanks ${name}! Your quote request for "${service}" has been prepared. Please send the email that just opened — we'll get back to you within 24 hours with pricing and availability.`);
+  }
+
+  /* ── RESIDENTIAL BOOKING ── */
+  function submitResidential() {
+    const service = document.getElementById('r-service').value;
+    const name = document.getElementById('r-name').value;
+    const phone = document.getElementById('r-phone').value;
+    const email = document.getElementById('r-email').value;
+    const area = document.getElementById('r-area').value;
+    const date = document.getElementById('r-date').value;
+    const notes = document.getElementById('r-notes').value;
+    if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+    mailto(`Taskora Residential Booking — ${service} — ${name}`,
+      `TASKORA RESIDENTIAL BOOKING\n\nService: ${service}\nName: ${name}\nPhone: ${phone}\nEmail: ${email || 'Not provided'}\nArea: ${area || 'Not provided'}\nPreferred Start Date: ${date || 'Flexible'}\n\nAdditional Details:\n${notes || 'None'}\n\nSubmitted via Taskora website`);
+    showModal('Booking Request Sent!', `Great, ${name}! Your booking request for "${service}" is on its way. Please send the email that just opened — we'll confirm availability and pricing within 24 hours.`);
+  }
+
+  /* ── CORPORATE ── */
+  function submitCorporate() {
+    const company = document.getElementById('c-company').value;
+    const name = document.getElementById('c-name').value;
+    const title = document.getElementById('c-title').value;
+    const email = document.getElementById('c-email').value;
+    const phone = document.getElementById('c-phone').value;
+    const service = document.getElementById('c-service').value;
+    const details = document.getElementById('c-details').value;
+    if (!company || !name || !phone) { alert('Please enter your company name, contact name and phone number.'); return; }
+    mailto(`Taskora Corporate Enquiry — ${company} — ${service}`,
+      `TASKORA CORPORATE ENQUIRY\n\nCompany: ${company}\nContact: ${name} (${title})\nEmail: ${email || 'Not provided'}\nPhone: ${phone}\nService: ${service}\n\nProperty/Site Details:\n${details || 'None provided'}\n\nSubmitted via Taskora website`);
+    showModal('Corporate Enquiry Sent!', `Thank you, ${name}! Your corporate enquiry for ${company} has been prepared. Please send the email that just opened — our team handles all corporate accounts personally and will respond within 24 hours.`);
+  }
+
+  /* ── CONTACT ── */
+  function submitContact() {
+    const name = document.getElementById('ct-name').value;
+    const phone = document.getElementById('ct-phone').value;
+    const email = document.getElementById('ct-email').value;
+    const topic = document.getElementById('ct-topic').value;
+    const message = document.getElementById('ct-message').value;
+    if (!name || !message) { alert('Please enter your name and message.'); return; }
+    mailto(`Taskora — ${topic} from ${name}`,
+      `TASKORA CONTACT\n\nName: ${name}\nPhone: ${phone || 'Not provided'}\nEmail: ${email || 'Not provided'}\nTopic: ${topic}\n\nMessage:\n${message}\n\nSubmitted via Taskora website`);
+    showModal('Message Sent!', `Thanks ${name}! Your message has been prepared. Please send the email that just opened — we reply to all messages within 24 hours.`);
+  }
+
+  /* ── FAQ ── */
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
